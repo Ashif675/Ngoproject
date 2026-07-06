@@ -190,16 +190,54 @@
 @media (max-width: 900px) {
   .mission-grid {
     grid-template-columns: 1fr;
+    gap: 40px;
   }
   .mission-content {
     padding-left: 0;
   }
   .mission-img-container img {
-    height: 360px;
+    height: 320px;
+  }
+  /* Let image card sit naturally at bottom without overflowing */
+  .mission-image-wrap {
+    padding-bottom: 20px;
   }
 }
 
-@media (max-width: 480px) {
-  .values-grid { grid-template-columns: 1fr; }
-  .mission-img-card { max-width: calc(100% - 48px); }
+@media (max-width: 600px) {
+  .mission-img-container img {
+    height: 240px;
+  }
+
+  .mission-img-card {
+    /* Remove absolute positioning on mobile — flow with content */
+    position: static;
+    margin-top: 16px;
+    max-width: 100%;
+    left: auto;
+    bottom: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  .mission-image-wrap {
+    padding-bottom: 0;
+  }
+
+  .values-grid { grid-template-columns: 1fr; gap: 8px; }
+
+  .mission-img-badge {
+    top: 12px;
+    right: 12px;
+    padding: 10px 14px;
+  }
+
+  .badge-number { font-size: 1.5rem; }
+
+  /* Disable slide hover on mobile */
+  .vm-card:hover { transform: none; }
+
+  .mission-content .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }

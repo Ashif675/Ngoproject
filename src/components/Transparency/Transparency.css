@@ -203,14 +203,64 @@
   .reports-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 640px) {
-  .reports-grid { grid-template-columns: 1fr; }
-  .timeline::before { left: 24px; }
-  .timeline-item { grid-template-columns: auto 1fr; gap: 1rem; }
+@media (max-width: 768px) {
+  .reports-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .report-card {
+    padding: 20px 16px;
+  }
+
+  /* Always show download on mobile (no hover) */
+  .download-btn {
+    opacity: 1;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    min-height: 28px;
+  }
+
+  /* Disable hover lift */
+  .report-card:hover {
+    transform: none;
+  }
+
+  .timeline-section {
+    margin-top: 48px;
+  }
+
+  .timeline-heading {
+    font-size: 1.3rem;
+    margin-bottom: 28px;
+  }
+
+  .timeline::before { left: 20px; transform: none; }
+
+  .timeline-item {
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    padding: 8px 0;
+  }
+
   .timeline-item:nth-child(odd) .timeline-year,
   .timeline-item:nth-child(even) .timeline-year { display: none; }
-  .timeline-item:nth-child(odd) .timeline-dot { order: 0; }
-  .timeline-item:nth-child(odd) .timeline-content { order: 1; text-align: left; }
+
+  .timeline-item:nth-child(odd) .timeline-dot,
   .timeline-item:nth-child(even) .timeline-dot { order: 0; }
+
+  .timeline-item:nth-child(odd) .timeline-content,
   .timeline-item:nth-child(even) .timeline-content { order: 1; text-align: left; }
+
+  .timeline-content {
+    font-size: 0.85rem;
+    padding: 12px 14px;
+  }
+
+  .timeline-item:hover .timeline-dot { transform: none; }
+}
+
+@media (max-width: 640px) {
+  .reports-grid { grid-template-columns: 1fr; }
 }

@@ -117,11 +117,11 @@ p {
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  padding: 0 clamp(1.25rem, 5vw, 2.5rem);
 }
 
 .section-padding {
-  padding: clamp(4rem, 8vw, 7rem) 0;
+  padding: clamp(3.5rem, 7vw, 7rem) 0;
 }
 
 .section-label {
@@ -172,6 +172,7 @@ p {
   font-weight: 600;
   font-size: 0.92rem;
   padding: 14px 28px;
+  min-height: 48px;
   border-radius: var(--radius-full);
   transition: var(--transition);
   cursor: pointer;

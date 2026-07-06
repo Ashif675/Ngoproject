@@ -147,5 +147,52 @@
 }
 
 /* Responsive */
-@media (max-width: 1100px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .team-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) {
+  .team-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+
+@media (max-width: 768px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .team-photo { height: 200px; }
+
+  /* Always show social bar on mobile (no hover available) */
+  .team-social {
+    bottom: 0;
+    background: linear-gradient(0deg, rgba(27,94,32,0.8) 0%, transparent 100%);
+  }
+
+  .social-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Disable hover lift on touch */
+  .team-card:hover {
+    transform: none;
+    box-shadow: var(--shadow);
+  }
+  .team-card:hover .team-photo img {
+    transform: none;
+  }
+
+  .team-info { padding: 12px; gap: 4px; }
+  .team-name  { font-size: 0.9rem; }
+  .team-designation { font-size: 0.72rem; }
+  .team-exp-chip, .team-spec-chip { font-size: 0.68rem; padding: 3px 8px; }
+}
+
+@media (max-width: 480px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .team-photo { height: 240px; }
+  .team-emoji-placeholder { font-size: 4rem; }
+}

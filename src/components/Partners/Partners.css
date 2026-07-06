@@ -111,3 +111,51 @@
   text-transform: uppercase;
   letter-spacing: 0.8px;
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .partner-categories {
+    margin: 16px 0 24px;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+  .partner-categories::-webkit-scrollbar { display: none; }
+
+  .partner-type-chip {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    padding: 7px 14px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .marquee-fade-left,
+  .marquee-fade-right {
+    width: 48px; /* Narrower fades so cards are fully visible */
+  }
+
+  .partner-card {
+    min-width: 128px;
+    padding: 16px 14px;
+    gap: 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  .partner-card:hover {
+    transform: none;
+  }
+
+  .partner-emoji { font-size: 2rem; }
+  .partner-name  { font-size: 0.78rem; }
+  .partner-type  { font-size: 0.6rem; }
+
+  .marquee-track {
+    gap: 10px;
+  }
+}

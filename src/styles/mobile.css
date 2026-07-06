@@ -1,0 +1,1440 @@
+/* ============================================================
+   SUPPORT NGO — Mobile Responsive Overrides
+   Targets: 320px – 768px (mobile) and up to 900px (small tablet)
+   8-point spacing system: 8 | 16 | 24 | 32 | 40 | 48 | 56 | 64px
+   Desktop layouts are NOT touched here.
+   ============================================================ */
+
+/* ─── 0. GLOBAL MOBILE FOUNDATIONS ─────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 64px;
+    --section-gap-mobile: 56px;
+  }
+
+  /* Prevent horizontal overflow at page level */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* Consistent horizontal padding for all containers */
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* Section vertical rhythm — 56px top/bottom */
+  .section-padding {
+    padding-top: var(--section-gap-mobile);
+    padding-bottom: var(--section-gap-mobile);
+  }
+
+  /* Typography — scale headings proportionally */
+  h1 { font-size: clamp(1.9rem, 7.5vw, 2.5rem); line-height: 1.15; }
+  h2 { font-size: clamp(1.5rem, 6vw, 2rem);   line-height: 1.2;  }
+  h3 { font-size: clamp(1.15rem, 4.5vw, 1.4rem); line-height: 1.3; }
+  h4 { font-size: clamp(1rem, 4vw, 1.15rem);  line-height: 1.35; }
+
+  p {
+    font-size: 0.9375rem; /* 15px */
+    line-height: 1.7;
+  }
+
+  .section-subtitle {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    margin-bottom: 12px;
+  }
+
+  /* Button touch targets — min 48px height */
+  .btn {
+    min-height: 48px;
+    padding: 13px 24px;
+    font-size: 0.9rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .btn-lg {
+    min-height: 52px;
+    padding: 14px 28px;
+    font-size: 0.95rem;
+  }
+
+  .btn-sm {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.85rem;
+  }
+
+  /* Card hover — remove translateY on mobile (no hover state) */
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* ─── 1. NAVBAR ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .navbar {
+    height: var(--nav-height);
+  }
+
+  .nav-inner {
+    gap: 0;
+    padding: 0 20px;
+  }
+
+  /* Logo — tighten slightly on small screens */
+  .logo-name {
+    font-size: 1.15rem;
+    letter-spacing: 1.5px;
+  }
+
+  .logo-tagline {
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Hamburger — ensure 48×48 touch target */
+  .hamburger {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  /* Search icon — 44×44 touch target */
+  .nav-icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-inner {
+    padding: 0 16px;
+  }
+  /* Hide search on very small screens to prevent crowding */
+  .nav-icon-btn:not(.lang-btn) {
+    display: none;
+  }
+}
+
+/* Mobile drawer — full improvement */
+@media (max-width: 768px) {
+  .mobile-drawer {
+    width: 100vw;             /* Full-width on mobile */
+    max-width: 100vw;
+    padding: calc(var(--nav-height) + 24px) 24px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-nav-links {
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .mobile-nav-link {
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 14px 16px;       /* 48px touch target */
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    border-radius: 12px;
+  }
+
+  .mobile-cta {
+    padding-top: 20px;
+    margin-top: auto;
+  }
+
+  .mobile-cta .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 52px;
+  }
+}
+
+/* ─── 2. HERO ───────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100svh; /* Use svh to avoid mobile browser chrome issues */
+  }
+
+  .hero-bg img {
+    object-position: center 20%;
+  }
+
+  .hero-content {
+    padding-top: calc(var(--nav-height) + 32px);
+    padding-bottom: 200px;  /* Space for the stats bar */
+    padding-left: 20px;
+    padding-right: 20px;
+    max-width: 100%;
+  }
+
+  .hero-badge {
+    font-size: 0.68rem;
+    padding: 7px 14px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 100%;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 52px;
+  }
+
+  /* Scroll indicator — reposition for mobile */
+  .scroll-indicator {
+    bottom: 168px;
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Stats bar */
+  .hero-stats .container {
+    border-radius: 20px 20px 0 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-item {
+    padding: 20px 16px;
+  }
+
+  /* Restore divider lines for 2-col layout */
+  .stat-item:nth-child(1),
+  .stat-item:nth-child(2) {
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item:nth-child(2)::after { display: none; }
+  .stat-item:nth-child(4)::after { display: none; }
+
+  .stat-number {
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+  }
+
+  .stat-sublabel {
+    font-size: 0.68rem;
+    letter-spacing: 0.5px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .stat-item {
+    padding: 16px 12px;
+  }
+}
+
+/* ─── 3. MISSION ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .mission-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .mission-content {
+    padding-left: 0;
+  }
+
+  .mission-img-container img {
+    height: 300px;
+  }
+
+  .mission-img-card {
+    position: static;        /* Remove absolute float on mobile */
+    margin-top: 16px;
+    max-width: 100%;
+    left: auto;
+    bottom: auto;
+  }
+
+  .mission-img-badge {
+    top: 16px;
+    right: 16px;
+    padding: 12px 16px;
+  }
+
+  .badge-number {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .mission-img-container img {
+    height: 240px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .vm-card {
+    padding: 16px;
+  }
+
+  .mission-img-badge {
+    top: 12px;
+    right: 12px;
+    padding: 10px 14px;
+  }
+
+  .badge-number {
+    font-size: 1.4rem;
+  }
+
+  /* Remove hover translateX on mobile */
+  .vm-card:hover {
+    transform: none;
+  }
+
+  .mission-content .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ─── 4. PROGRAMS ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .programs-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .program-card {
+    padding: 20px 16px;
+  }
+
+  .program-icon-wrap {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 14px;
+  }
+
+  .program-emoji {
+    font-size: 1.7rem;
+  }
+
+  .program-title {
+    font-size: 0.95rem;
+  }
+
+  .program-desc {
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+  }
+
+  /* Disable translateY card hover on mobile */
+  .program-card:hover {
+    transform: none;
+    box-shadow: var(--shadow);
+  }
+}
+
+@media (max-width: 400px) {
+  .programs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── 5. PROJECTS ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .project-image {
+    height: 200px;
+  }
+
+  .project-body {
+    padding: 20px 16px;
+    gap: 12px;
+  }
+
+  .project-title {
+    font-size: 1rem;
+  }
+
+  .project-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .project-actions .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+
+  /* Disable hover lift on touch */
+  .project-card:hover {
+    transform: none;
+  }
+
+  /* View All button */
+  .projects > .container > .text-center .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ─── 6. IMPACT ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+  }
+
+  .impact-item {
+    padding: 24px 16px;
+  }
+
+  .impact-emoji {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .impact-number {
+    font-size: clamp(1.5rem, 5.5vw, 2rem);
+  }
+
+  .impact-label {
+    font-size: 0.82rem;
+  }
+
+  .impact-desc {
+    font-size: 0.7rem;
+    display: none; /* Hides description on very tight screens — just numbers + labels */
+  }
+
+  /* Re-enable description on slightly larger mobile */
+  @media (min-width: 480px) {
+    .impact-desc {
+      display: block;
+    }
+  }
+}
+
+@media (max-width: 400px) {
+  .impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .impact-item {
+    padding: 20px 12px;
+  }
+}
+
+/* ─── 7. STORIES ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .stories-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  .story-img-wrap img {
+    height: 260px;
+    border-radius: var(--radius);
+  }
+
+  .story-emoji-wrap {
+    height: 180px;
+    font-size: 4.5rem;
+  }
+
+  .before-after {
+    gap: 8px;
+  }
+
+  .ba-card {
+    padding: 12px 14px;
+  }
+
+  .ba-text {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .story-content {
+    gap: 20px;
+  }
+
+  .story-quote {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  .story-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .story-nav .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-btns {
+    justify-content: center;
+  }
+
+  .author-category {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+
+  .story-author {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+/* ─── 8. GALLERY ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .gallery-masonry {
+    columns: 2;
+    column-gap: 10px;
+  }
+
+  .gallery-item {
+    margin-bottom: 10px;
+    border-radius: var(--radius-sm);
+  }
+
+  .gallery-item.gallery-tall img { min-height: 220px; }
+  .gallery-item.gallery-normal img { min-height: 160px; }
+  .gallery-item.gallery-wide img { min-height: 150px; }
+
+  /* Disable hover scale — use tap-friendly overlay */
+  .gallery-item:hover {
+    transform: none;
+  }
+
+  .gallery-filters {
+    margin: 20px 0;
+    gap: 8px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .gallery-filters::-webkit-scrollbar { display: none; }
+
+  .filter-btn {
+    font-size: 0.78rem;
+    padding: 8px 16px;
+    flex-shrink: 0;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 400px) {
+  .gallery-masonry {
+    columns: 1;
+    column-gap: 0;
+  }
+
+  .gallery-item.gallery-tall img,
+  .gallery-item.gallery-normal img,
+  .gallery-item.gallery-wide img { min-height: 200px; }
+}
+
+/* Lightbox mobile */
+@media (max-width: 768px) {
+  .lightbox {
+    padding: 16px;
+    align-items: flex-end;
+  }
+
+  .lightbox-content {
+    border-radius: var(--radius);
+    max-height: 85vh;
+  }
+
+  .lightbox-content img {
+    max-height: 55vh;
+  }
+}
+
+/* ─── 9. VIDEO GALLERY ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .video-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .video-thumb {
+    height: 140px;
+  }
+
+  .video-emoji {
+    font-size: 2.8rem;
+  }
+
+  .video-info {
+    padding: 12px 14px;
+  }
+
+  .video-title {
+    font-size: 0.85rem;
+  }
+
+  /* Show play icon always on mobile */
+  .play-btn > svg {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .video-thumb {
+    height: 180px;
+  }
+}
+
+/* ─── 10. NEWS & EVENTS ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .news-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 32px;
+  }
+
+  .events-column {
+    position: static;
+    gap: 20px;
+  }
+
+  .news-feat-thumb {
+    height: 180px;
+    font-size: 4rem;
+  }
+
+  .news-feat-body {
+    padding: 20px 16px;
+  }
+
+  .news-feat-body .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .news-featured {
+    margin-bottom: 24px;
+  }
+
+  .news-card {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .news-card-thumb {
+    width: 64px;
+    height: 64px;
+    font-size: 1.6rem;
+  }
+
+  .news-card-title {
+    font-size: 0.88rem;
+  }
+
+  .news-card-excerpt {
+    -webkit-line-clamp: 2;
+  }
+
+  .event-item {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .event-title {
+    font-size: 0.85rem;
+  }
+
+  /* Newsletter form — stack on mobile */
+  .newsletter-form {
+    flex-direction: column;
+    gap: 10px;
+    border-radius: var(--radius-sm);
+    border: none;
+  }
+
+  .newsletter-form input {
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    padding: 13px 16px;
+    min-height: 48px;
+  }
+
+  .newsletter-form .btn,
+  .newsletter-form button {
+    width: 100%;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    min-height: 48px;
+  }
+}
+
+/* ─── 11. VOLUNTEER ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .vol-header {
+    margin-bottom: 32px;
+  }
+
+  .vol-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .vol-benefits {
+    gap: 20px;
+  }
+
+  .vol-benefit-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.6rem;
+  }
+
+  .vol-benefit-title {
+    font-size: 0.95rem;
+  }
+
+  .vol-benefit-desc {
+    font-size: 0.85rem;
+  }
+
+  .vol-cta-card {
+    padding: 24px 20px;
+  }
+
+  .vol-cta-header h3 {
+    font-size: 1.2rem;
+  }
+
+  .vol-form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .vol-form-group input,
+  .vol-form-group select,
+  .vol-form-group textarea {
+    min-height: 48px;
+    padding: 13px 14px;
+    font-size: 0.9rem;
+  }
+
+  .vol-form .btn {
+    min-height: 52px;
+  }
+
+  .vol-info-chips {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}
+
+/* ─── 12. DONATION ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .donation-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .donation-impact-list {
+    margin: 20px 0;
+  }
+
+  .impact-row {
+    padding: 14px 16px;
+  }
+
+  .donation-badges {
+    gap: 8px;
+  }
+
+  .don-badge {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+  }
+
+  .donation-card {
+    padding: 24px 20px;
+    gap: 20px;
+  }
+
+  .toggle-option {
+    padding: 11px 12px;
+    font-size: 0.82rem;
+    min-height: 44px;
+  }
+
+  .cause-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .cause-btn {
+    padding: 12px 12px;
+    min-height: 48px;
+    font-size: 0.8rem;
+  }
+
+  .preset-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .preset-btn {
+    padding: 13px 8px;
+    min-height: 48px;
+    font-size: 0.875rem;
+  }
+
+  .custom-amount input,
+  .custom-rupee {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .donate-submit-btn {
+    min-height: 56px !important;
+    font-size: 1rem !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .cause-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── 13. TRANSPARENCY ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .reports-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .report-card {
+    padding: 20px 16px;
+  }
+
+  /* Show download button always on mobile */
+  .download-btn {
+    opacity: 1;
+  }
+
+  .timeline-section {
+    margin-top: 48px;
+  }
+
+  .timeline-heading {
+    font-size: 1.3rem;
+    margin-bottom: 32px;
+  }
+
+  /* Simplified single-column timeline on mobile */
+  .timeline::before {
+    left: 20px;
+    transform: none;
+  }
+
+  .timeline-item {
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    padding: 10px 0;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-year,
+  .timeline-item:nth-child(even) .timeline-year {
+    display: none; /* Year hidden in single-column — shown inside content */
+  }
+
+  .timeline-item:nth-child(odd) .timeline-dot,
+  .timeline-item:nth-child(even) .timeline-dot {
+    order: 0;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-content,
+  .timeline-item:nth-child(even) .timeline-content {
+    order: 1;
+    text-align: left;
+  }
+
+  .timeline-content {
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .reports-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── 14. PARTNERS ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .partner-categories {
+    margin: 16px 0 24px;
+    gap: 8px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .partner-categories::-webkit-scrollbar { display: none; }
+
+  .partner-type-chip {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    padding: 7px 14px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+
+  .partner-card {
+    min-width: 130px;
+    padding: 16px;
+  }
+
+  .partner-emoji {
+    font-size: 2rem;
+  }
+
+  .partner-name {
+    font-size: 0.78rem;
+  }
+
+  .partner-type {
+    font-size: 0.62rem;
+  }
+}
+
+/* ─── 15. TEAM ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .team-photo {
+    height: 200px;
+  }
+
+  .team-emoji-placeholder {
+    font-size: 3.5rem;
+  }
+
+  /* Always show social icons on mobile */
+  .team-social {
+    bottom: 0;
+    opacity: 1;
+  }
+
+  .team-info {
+    padding: 14px 12px;
+    gap: 6px;
+  }
+
+  .team-name {
+    font-size: 0.88rem;
+  }
+
+  .team-designation {
+    font-size: 0.72rem;
+  }
+
+  .team-chips {
+    gap: 4px;
+  }
+
+  .team-exp-chip,
+  .team-spec-chip {
+    font-size: 0.68rem;
+    padding: 3px 8px;
+  }
+
+  /* Disable hover lift on mobile */
+  .team-card:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .team-photo {
+    height: 240px;
+  }
+}
+
+/* ─── 16. SECRETARY MESSAGE ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .secretary-layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .secretary-message {
+    padding-right: 0;
+  }
+
+  .secretary-img-container img {
+    height: 280px;
+  }
+
+  .secretary-img-bg {
+    top: 12px;
+    left: 12px;
+    right: -12px;
+    bottom: -12px;
+  }
+
+  .secretary-title-card {
+    right: 0;
+    bottom: -16px;
+    min-width: 180px;
+    padding: 12px 14px;
+  }
+
+  .sec-name {
+    font-size: 0.85rem;
+  }
+
+  .sec-role {
+    font-size: 0.7rem;
+  }
+
+  .quote-card {
+    padding: 24px 20px;
+  }
+
+  .secretary-quote {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+}
+
+@media (max-width: 480px) {
+  .secretary-img-container img {
+    height: 240px;
+  }
+
+  .secretary-title-card {
+    position: static;
+    margin-top: 16px;
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  .secretary-img-bg {
+    display: none; /* Clean on small screens */
+  }
+}
+
+/* ─── 17. CONTACT ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  .contact-info-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .contact-info-card {
+    padding: 14px 12px;
+    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 96px;
+  }
+
+  .contact-info-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .contact-info-value {
+    font-size: 0.8rem;
+  }
+
+  .contact-map {
+    height: 200px;
+    border-radius: var(--radius);
+  }
+
+  .map-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .map-content h4 {
+    font-size: 0.95rem;
+  }
+
+  .map-content p {
+    font-size: 0.8rem;
+  }
+
+  .contact-form-card {
+    padding: 24px 20px;
+  }
+
+  .contact-form-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    min-height: 48px;
+    padding: 13px 14px;
+    font-size: 0.9rem;
+  }
+
+  .contact-submit {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-info-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info-card {
+    flex-direction: row;
+    align-items: center;
+    min-height: auto;
+  }
+}
+
+/* ─── 18. FOOTER ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .footer-top-cta {
+    padding: 32px 0;
+  }
+
+  .footer-cta-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .footer-cta-text h3 {
+    font-size: 1.25rem;
+  }
+
+  .footer-cta-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .footer-cta-actions .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 52px;
+  }
+
+  .footer-main {
+    padding: 48px 0 32px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-desc {
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .footer-contact-mini {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .footer-socials {
+    gap: 8px;
+  }
+
+  .footer-social-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .footer-links {
+    gap: 4px;
+  }
+
+  .footer-link {
+    min-height: 40px;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 0.9rem;
+  }
+
+  .footer-newsletter-form {
+    flex-direction: column;
+    border-radius: var(--radius-sm);
+    border: none;
+    gap: 10px;
+  }
+
+  .footer-newsletter-form input {
+    border-radius: var(--radius-sm);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    padding: 13px 16px;
+    min-height: 48px;
+  }
+
+  .footer-newsletter-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .footer-bottom {
+    padding: 16px 0;
+  }
+
+  .footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .footer-legal {
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer-legal-link {
+    font-size: 0.8rem;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* ─── 19. FLOATING ACTION BUTTONS ───────────────────────────── */
+@media (max-width: 768px) {
+  .whatsapp-fab {
+    bottom: 80px;
+    right: 16px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .scroll-top-btn {
+    bottom: 20px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+}
+
+/* ─── 20. STORIES SECTION ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .stories .section-subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .quote-icon-wrap {
+    width: 48px;
+    height: 48px;
+  }
+
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
+  }
+
+  .author-name {
+    font-size: 0.9rem;
+  }
+
+  .nav-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ─── 21. IMPACT SECTION — NESTED MEDIA FIX ─────────────────── */
+/* Fix for nested media query (not valid) — re-declare properly */
+@media (min-width: 480px) and (max-width: 768px) {
+  .impact-desc {
+    display: block;
+    font-size: 0.72rem;
+  }
+}
+
+/* ─── 22. TEXT OVERFLOW PREVENTION ──────────────────────────── */
+@media (max-width: 768px) {
+  /* Ensure no element causes horizontal overflow */
+  .hero-title,
+  .hero-subtitle,
+  .section-title,
+  .section-subtitle,
+  .news-title,
+  .news-excerpt,
+  .program-desc,
+  .project-desc,
+  .story-quote,
+  .secretary-quote {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Ensure all section-level elements respect container */
+  .hero-content,
+  .mission-content,
+  .vol-cta-card,
+  .donation-card,
+  .contact-form-card,
+  .news-feat-body {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ─── 23. SMOOTH SCROLL EXPERIENCE ──────────────────────────── */
+@media (max-width: 768px) {
+  html {
+    scroll-behavior: smooth;
+    /* Respect reduced motion */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* ─── 24. SAFE AREA INSETS (iPhone notch / home bar) ────────── */
+@supports (padding: max(0px)) {
+  @media (max-width: 768px) {
+    .footer-bottom {
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .mobile-drawer {
+      padding-bottom: max(32px, env(safe-area-inset-bottom));
+    }
+
+    .whatsapp-fab {
+      bottom: max(80px, calc(80px + env(safe-area-inset-bottom)));
+    }
+
+    .scroll-top-btn {
+      bottom: max(20px, calc(20px + env(safe-area-inset-bottom)));
+    }
+  }
+}
